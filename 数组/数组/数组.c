@@ -75,6 +75,28 @@
 //	}
 //	return 0;
 //}
+//int main()
+//{
+//	int arr[3][5] = { 0 };
+//	int i = 0;
+//	int j = 0;
+//	for (i = 0; i < 3; i++)
+//	{
+//		for (j = 0; j < 5; j++)
+//		{
+//			scanf("%d", &arr[i][j]);
+//		}
+//	}
+//	for (i = 0; i < 5; i++)
+//	{
+//		for (j = 0; j < 3; j++)
+//		{
+//			printf("%d", arr[j][i]);//按照列打印
+//		}
+//		printf("\n");
+//	}
+//	return 0;
+//}
 int main()
 {
 	int arr[3][5] = { 0 };
@@ -84,16 +106,7 @@ int main()
 	{
 		for (j = 0; j < 5; j++)
 		{
-			scanf("%d", &arr[i][j]);//二维数组的读取
+			printf("arr[%d][%d]=%p\n", i, j, &arr[i][j]);//二维数组的读取
 		}
-	}
-	for (i = 0; i < 5; i++)
-	{
-		for (j = 0; j < 3; j++)
-		{
-			printf("%d", arr[j][i]);//二维数组的打印
-		}
-		printf("\n");
-	}
-	return 0;
+	}return 0;
 }
