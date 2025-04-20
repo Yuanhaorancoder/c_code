@@ -17,18 +17,17 @@
 //int main()
 //{
 //	int i = 0;
-//	int j = 1;
-//	int sum = 0;
+//	int flag = 1;
+//	double sum = 0;
 //	for (i = 1; i <= 100; i++)
 //	{
-//		i = 1 / i;
-//		sum=i * j;
-//		j = -1*j;
+//		sum += flag * 1.0 / i;
+//		flag = -flag;
 //	}
-//	printf("%d", sum);
+//	printf("%lf", sum);
 //	return 0;
 //}
-#include<math.h>
+//#include<math.h>
 //int main()
 //{
 //	int i = 0;

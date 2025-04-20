@@ -14,6 +14,7 @@
 //	printf("%d", count);
 //	return 0;
 //}
+// Õ·×ªÏà³ı
 //int main()
 //{
 //	int a = 0;
@@ -28,15 +29,16 @@
 //	printf("%d", b);
 //	return 0;
 //}
-//int main()
-//{
-//	int i = 0;
-//	int flag = 1;
-//	double sum = 0;
-//	for (i = 1; i <= 100; i++)
-//	{
-//		sum += flag * 1.0 / i;
-//	}
-//	printf("%lf", sum);
-//	return 0;
-//}
+int main()
+{
+	int i = 0;
+	int flag = 1;
+	double sum = 0;
+	for (i = 1; i <= 100; i++)
+	{
+		sum += flag * 1.0 / i;
+		flag = -flag;
+	}
+	printf("%lf", sum);
+	return 0;
+}

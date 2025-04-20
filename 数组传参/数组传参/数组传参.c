@@ -5,7 +5,7 @@
 //	int i = 0;
 //	for (i = 0; i < sz; i++)
 //	{
-//		arr[i] = -1;
+//		arr[i] = -1;//把数组里的数全变成-1
 //	}
 //}
 //void print_arr(int arr[], int sz)
@@ -80,7 +80,7 @@
 #include<stdbool.h>
 //bool is_leap_years(int y)
 //{
-//	if ((y % 4 == 0) && (y % 100 != 0) || (y % 400 == 0))
+//	if (((y % 4 == 0) && (y % 100 != 0)) || (y % 400 == 0))
 //		return true;
 //	else
 //		return false;
@@ -88,7 +88,7 @@
 //int get_days_of_month(int y, int m)
 //{
 //	int arr[] = { 0,31,28,31,30,31,30,31,31,30,31,30,31 };
-//	//            0 1  2  3  4  5  6  7  8  9  10 11 12 
+//	              0 1  2  3  4  5  6  7  8  9  10 11 12 
 //	int d = arr[m];
 //	if ((is_leap_years(y) && m == 2))
 //	{
@@ -113,7 +113,7 @@
 //}
 int is_leap_years(int y)
 {
-	if ((y % 4 == 0) && (y % 100 != 0) || (y % 400 == 0))
+	if (((y % 4 == 0) && (y % 100 != 0)) || (y % 400 == 0))
 		return 1;
 	else
 		return 0;

@@ -13,25 +13,25 @@
 
 #include<windows.h>
 #include<stdlib.h>
-int main()
-{
-	char arr1[] = "welcome to bit!";
-	char arr2[] = "***************";
-	int left = 0;
-	int right = sizeof(arr1) / sizeof(arr1[0]) - 2;//strlen(arr1)-1
-	while (left <=right)
-	{
-		arr2[left] = arr1[left];
-		arr2[right] = arr1[right];
-		printf("%s\n", arr2);
-		Sleep(1000);//1000毫秒打印一次
-		system("cls");//清理屏幕信息，实现在一行内向中间靠拢
-		left++;
-		right--;
-	}
-	printf("%s\n", arr2);
-	return 0;
-}
+//int main()
+//{
+//	char arr1[] = "welcome to bit!";
+//	char arr2[] = "***************";
+//	int left = 0;
+//	int right = sizeof(arr1) / sizeof(arr1[0]) - 2;//strlen(arr1)-1
+//	while (left <=right)
+//	{
+//		arr2[left] = arr1[left];
+//		arr2[right] = arr1[right];
+//		printf("%s\n", arr2);
+//		Sleep(1000);//1000毫秒打印一次
+//		system("cls");//清理屏幕信息，实现在一行内向中间靠拢
+//		left++;
+//		right--;
+//	}
+//	printf("%s\n", arr2);
+//	return 0;
+//}
 //int main()
 //{
 //	int arr[] = { 1,2,3,4,5,6,7,8,9,10 };
@@ -53,7 +53,7 @@ int main()
 //int main()
 //{
 //	int arr[] = { 1,2,3,4,5,6,7,8,9,10 };
-//	int k = 11;
+//	int k = 7;
 //	int i = 0;
 //	int found = 0;//假设没被找到
 //	int sz = sizeof(arr) / sizeof(arr[0]);
