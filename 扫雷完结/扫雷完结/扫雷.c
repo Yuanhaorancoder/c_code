@@ -20,8 +20,8 @@ void game()
 	//DisplayBoard(mine, ROW, COL);
 	//设置雷
 	SetMine(mine, ROW, COL);
-	DisplayBoard(show, ROW, COL);
-	//DisplayBoard(mine, ROW, COL);
+	//DisplayBoard(show, ROW, COL);
+	DisplayBoard(mine, ROW, COL);
 	//排查雷，输入坐标，是雷炸死结束游戏，不是雷告诉我周围有几个雷
 	FindMine(mine, show, ROW, COL);
 }

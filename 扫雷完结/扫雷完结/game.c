@@ -1,5 +1,4 @@
 #define _CRT_SECURE_NO_WARNINGS
-#define _CRT_SECURE_NO_WARNINGS
 #include"game.h"
 //≥ı ºªØ
 void InitBoard(char board[ROWS][COLS], int rows, int cols, char set)
