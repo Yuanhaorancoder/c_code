@@ -8,7 +8,7 @@
 #define ROWS ROW+2
 #define COLS COL+2
 
-#define EASY_COUNT 10
+#define EASY_COUNT 80
 
 void InitBoard(char board[ROWS][COLS], int rows, int cols, char set);
 void DisplayBoard(char board[ROWS][COLS], int row, int col);

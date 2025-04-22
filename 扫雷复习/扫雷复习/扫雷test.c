@@ -17,8 +17,8 @@ void game()
 	InitBoard(show, ROWS, COLS, '*');
 	SetMine(mine, ROW, COL);
 	//´òÓ¡
-	DisplayBoard(mine, ROW, COL);
-	//DisplayBoard(show, ROW, COL);
+	//DisplayBoard(mine, ROW, COL);
+	DisplayBoard(show, ROW, COL);
 	//ÅÅÀ×
 	FindMine(mine, show, ROW, COL);
 }
@@ -29,7 +29,7 @@ int main()
 	do
 	{
 		menu();
-		printf("ÇëÑ¡Ôñ£º>");
+		printf("ÇëÑ¡Ôñ£º>\n");
 		scanf("%d", &input);
 		switch (input)
 		{

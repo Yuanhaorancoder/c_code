@@ -24,7 +24,7 @@ void DisplayBoard(char board[ROWS][COLS], int row, int col)
 	printf("\n");
 	for (i = 1; i <= row; i++)
 	{
-			printf("%d ", i);
+		printf("%d ", i);
 		for (j = 1; j <= col; j++)
 		{
 			printf("%c ", board[i][j]);
@@ -42,7 +42,7 @@ void SetMine(char board[ROWS][COLS], int row, int col)
 		int y = rand() % col + 1;
 		if (board[x][y] == '0')
 		{
-			board[x][y] == '1';
+			board[x][y] = '1';
 			count--;
 		}
 	}
