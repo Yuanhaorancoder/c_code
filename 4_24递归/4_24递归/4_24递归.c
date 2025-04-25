@@ -52,44 +52,44 @@
 //}
 
 //斐波那契数列--迭代
-//int Fib(int n)
-//{
-//	int a = 1;
-//	int b = 1;
-//	int c = 1;
-//	while (n >= 3)
-//	{
-//		c = a + b;
-//		a = b;
-//		b = c;
-//		n--;
-//	}
-//	return c;
-//}
-//int main()
-//{
-//	int n = 0;
-//	printf("请输入要求的第几个斐波那契数列\n");
-//	scanf("%d", &n);
-//	int r=Fib(n);
-//	printf("%d", r);
-//	return 0;
-//}
-
-//青蛙跳台阶问题
-int Jump(int n)
+int Fib(int n)
 {
-	if (n >= 2)
-		return Jump(n - 1) + Jump(n - 2);
-	else
-		return 1;
+	int a = 1;
+	int b = 1;
+	int c = 1;
+	while (n >= 3)
+	{
+		c = a + b;
+		a = b;
+		b = c;
+		n--;
+	}
+	return c;
 }
 int main()
 {
 	int n = 0;
-	printf("请输入台阶数\n");
+	printf("请输入要求的第几个斐波那契数列\n");
 	scanf("%d", &n);
-	int r = Jump(n);
+	int r=Fib(n);
 	printf("%d", r);
 	return 0;
 }
+
+//青蛙跳台阶问题
+//int Jump(int n)
+//{
+//	if (n >= 2)
+//		return Jump(n - 1) + Jump(n - 2);
+//	else
+//		return 1;
+//}
+//int main()
+//{
+//	int n = 0;
+//	printf("请输入台阶数\n");
+//	scanf("%d", &n);
+//	int r = Jump(n);
+//	printf("%d", r);
+//	return 0;
+//}
