@@ -6,9 +6,9 @@ double f(int n, double a[], double x)
 {
     double power_x = 1.0;
     int ret = 0;
-    for(int i=0;i<n;i++)
+    for(int i=0;i<=n;i++)
     {
-        ret= a[i] + power_x;
+        ret+= a[i] + power_x;
         power_x *= x;
      }
     return ret;
