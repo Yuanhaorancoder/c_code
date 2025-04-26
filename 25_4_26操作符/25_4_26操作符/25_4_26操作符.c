@@ -220,12 +220,34 @@
 //	return 0;
 //}
 
-//逗号表达式
+//逗号表达式--最后一个表达式的结果
+//int main()
+//{
+//	int a = 1;
+//	int b = 2;
+//	int c = (a + 10, b, b = a - 5);
+//	printf("%d", c);
+//	return 0;
+//}
+
+//下标引用操作符
+//int main()
+//{
+//	int arr[10] = { 0 };
+//	arr[9] = 10;//[]下标引用操作符
+//	//arr和9是[]的两个操作数
+//}
+
+//函数调用操作符
+int Add(int x, int y)
+{
+	return x + y;
+}
 int main()
 {
-	int a = 1;
-	int b = 2;
-	int c = (a + 10, b, b = a - 5);
-	printf("%d", c);
+	printf("hehe\n");//()--函数调用操作符
+	int r = Add(3, 5);//()--函数调用操作符
+	//()也是有操作数的：函数名和参数都是（）操作数
 	return 0;
+
 }
