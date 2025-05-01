@@ -32,20 +32,94 @@
 //	//pv=pv+1//err
 //	return 0;
 //}
+//int main()
+//{
+//	int arr[10] = { 1,2,3,4,5,6,7,8,9,10 };
+//	int i = 0;
+//	int sz = sizeof(arr) / sizeof(arr[0]);
+//	int* p = &arr[0];
+//	for (i = 0; i < sz; i++)
+//	{
+//		printf("%d ",*(p+i));//*解引用（间接访问）
+//	}
+//	printf("\n");
+//	for (i = sz - 1; i >= 0; i--)
+//	{
+//		printf("%d ", *(p + i));
+//	}
+//	/*for (i = 0; i < sz; i++)
+//	{
+//		printf("%d ", arr[i]);
+//	}*/
+//	return 0;
+//}
+//int main()
+//{
+//	char arr[] = "Hello World";
+//	char* p = &arr[0];
+//	while (*p != '\0')//while(*p)因为遇到\0，ASCALL值为0
+//	{
+//		printf("%c", *p);
+//		p++;
+//	}
+//	return 0;
+//}
+//int main()
+//{
+//	//指针-指针的绝对值是两个指针之间的元素个数
+//	//前提：两个指针指向同一块空间
+//	int arr[10] = { 0 };
+//	printf("%lld\n", &arr[9] - &arr[0]);
+//	printf("%lld\n", &arr[0] - &arr[9]);
+//	return 0;
+//}
+#include<string.h>
+//int main()
+//{
+	//char arr[] = "abcdef";
+	//printf("%zu", strlen(arr));
+	//return 0;
+//}
+//size_t my_strlen(char* p)
+//{
+//	size_t count = 0;
+//	while (*p != '\0')
+//	{
+//		count++;
+//		p++;
+//	}
+//	return count;
+//}
+//int main()
+//{
+//	char arr[] = "abcdef";
+//	printf("%zu", my_strlen(arr));
+//	return 0;
+//}
+//size_t my_strlen(char* p)
+//{
+//	char* start = p;
+//	while (*p)
+//	{
+//		p++;
+//	}
+//	return p-start;
+//}
+//int main()
+//{
+//	char arr[] = "abcdef";
+//	printf("%zu", my_strlen(arr));
+//	return 0;
+//}
 int main()
 {
 	int arr[10] = { 1,2,3,4,5,6,7,8,9,10 };
-	int i = 0;
+	int* p = arr;
 	int sz = sizeof(arr) / sizeof(arr[0]);
-	int* p = &arr[0];
-	for (i = 0; i < sz; i++)
+	while (p < arr + sz)
 	{
-		printf("%d ",*p);
+		printf("%d ", *p);
 		p++;
 	}
-	/*for (i = 0; i < sz; i++)
-	{
-		printf("%d ", arr[i]);
-	}*/
 	return 0;
 }
