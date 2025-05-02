@@ -14,7 +14,9 @@
 //	cout << "a=" << a << endl;
 //	system("pause");
 //}
-//define宏常量
+
+
+//define宏常量  放在main函数前
 //const修饰变量为常量
 #include<iostream>
 using namespace std;
