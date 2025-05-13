@@ -3,12 +3,12 @@
 
 //野指针成因
 //1.指针未初始化
-//int mian()
-//{
-//	int* p;//局部变量指针未初始化，为随机值
-//	*p = 10;
-//	return 0;
-//}
+int mian()
+{
+	int* p;//局部变量指针未初始化，为随机值
+	*p = 10;
+	return 0;
+}
 
 //2.指针越界访问
 //int main()
@@ -119,21 +119,21 @@
 //	}
 //	return 0;
 //}
-void test(int* arr,int sz)
-{
-	//int sz = sizeof(arr) / sizeof(arr[0]);//在函数内求参数部分的数组的元素个数是错误的
-	//printf("2:%d", sz);
-	int i = 0;
-	for (i = 0; i < sz; i++)
-	{
-		printf("%d ", arr[i]);
-	}
-}
-int main()
-{
-	int arr[10] = { 1,2,3,4,5,6,7,8,9,10 };
-	int sz= sizeof(arr) / sizeof(arr[0]);
-	printf("1:%d\n", sz);
-	test(arr,sz);//这里传的是首元素地址
-	return 0;
-}
+//void test(int* arr,int sz)
+//{
+//	//int sz = sizeof(arr) / sizeof(arr[0]);//在函数内求参数部分的数组的元素个数是错误的
+//	//printf("2:%d", sz);
+//	int i = 0;
+//	for (i = 0; i < sz; i++)
+//	{
+//		printf("%d ", arr[i]);
+//	}
+//}
+//int main()
+//{
+//	int arr[10] = { 1,2,3,4,5,6,7,8,9,10 };
+//	int sz= sizeof(arr) / sizeof(arr[0]);
+//	printf("1:%d\n", sz);
+//	test(arr,sz);//这里传的是首元素地址
+//	return 0;
+//}
