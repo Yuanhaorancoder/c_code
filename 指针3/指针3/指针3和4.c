@@ -18,9 +18,9 @@
 //	int b = 20;
 //	int c = 30;
 //	int* arr[] = { &a,&b,&c };//int*代表arr存放的是指针
-//	/*int* pa = &a;
+//	int* pa = &a;
 //	int* pb = &b;
-//	int* pc = &c;*/
+//	int* pc = &c;
 //	return 0;
 //}
 
@@ -91,7 +91,6 @@
 //	int(*p)[10] = &arr;//取出的是整个数组的地址--数组的地址
 //	                   //存放的是数组的地址
 //	                   //p就是数组指针变量，p指向的就是数组arr
-//
 //	return 0;
 //}
 
@@ -240,3 +239,42 @@
 //    printf("%d", day);
 //    return 0;
 //}
+
+//int main()
+//{
+//	int arr[10] = { 1, 2, 3, 4, 5, 6, 7, 8, 9 ,10 };
+//
+//	printf("&arr+1   =%p\n", &arr+1);    //取出数组的地址
+//	printf("arr+1    =%p\n", arr+1);     //取出数组首元素的地址
+//	printf("&arr[0]+1=%p\n", &arr[0]+1); //取出数组首元素的地址
+//	return 0;
+//}
+//int test(int x, int y)
+//{
+//    return x + y;
+//}
+//int main()
+//{   
+//    printf("%p\n", test);
+//    printf("%p\n", &test);
+//    return 0;
+//}
+int test(int x, int y)
+{
+    return x + y;
+}
+int main()
+{
+    int (*pt)(int, int) = &test;
+    int a = 10;
+    int b = 20;
+
+    int test1 = (*pt)(a, b);//使用函数指针调用函数
+    int test2 = test(a, b); //使用函数名调用函数
+    int test3 = pt(a, b);   //pt==&test那么pt(a,b)打印结果也是一样的
+
+    printf("%d\n", test1);
+    printf("%d\n", test2);
+    printf("%d\n", test3);
+    return 0;
+}

@@ -1,5 +1,5 @@
 #define _CRT_SECURE_NO_WARNINGS
-#include<stdio.h>
+//#include<stdio.h>
 //int add(int x, int y)
 //{
 //	return x + y;
@@ -30,7 +30,7 @@
 //	return 0;
 //}
 
-//计算器
+////计算器
 //void menu()
 //{
 //	printf("************************\n");
@@ -86,20 +86,20 @@
 
 
 //回调函数
-//int add(int x, int y)
-//{
-//	return x + y;
-//}
-//void test(int (*p)(int, int))
-//{
-//	int r =p(3,5);
-//	printf("%d", r);
-//}
-//int main()
-//{
-//	test(add);
-//	return 0;
-//}
+int add(int x, int y)
+{
+	return x + y;
+}
+void test(int (*p)(int, int))
+{
+	int r =p(3,5);
+	printf("%d", r);
+}
+int main()
+{
+	test(add);
+	return 0;
+}
 
 //回调函数实现计算器
 //void menu()
@@ -278,59 +278,89 @@
 //	qsort(arr, sz, sizeof(arr[0]), cmp_arr_by_name);
 //	print_arr(arr, sz);
 //}
-int cmp_int(const void* p1, const void* p2)
+//int cmp_int(const void* p1, const void* p2)
+//{
+//	return (*(int*)p1 - *(int*)p2);
+//}
+//void Swap(char* buf1, char* buf2, size_t width)
+//{
+//	int i = 0;
+//	char tmp = 0;
+//	for (i = 0; i < width; i++)
+//	{
+//		tmp = *buf1;
+//		*buf1 = *buf2;
+//		*buf2 = tmp;
+//		buf1++;
+//		buf2++;
+//	}
+//}
+//void print_arr(int arr[], int sz)
+//{
+//	int i = 0;
+//	for (i = 0; i < sz; i++)
+//	{
+//		printf("%d ", arr[i]);
+//	}
+//	printf("\n");
+//}
+//void bubble_sort2(void* base, size_t sz, size_t width, int (*cmp)(void* p1, void* p2))
+//{
+//	int i = 0;
+//	for (i = 0; i < sz - 1; i++)
+//	{
+//		int j = 0;
+//		for (j = 0; j < sz - i - 1; j++)
+//		{
+//			if (cmp((char*)base + j * width, (char*)base + (j + 1) * width)>0)
+//			{
+//				Swap((char*)base + j * width, (char*)base + (j + 1) * width, width);
+//			}
+//		}
+//	}
+//}
+//void test3()
+//{
+//	int arr[] = { 1,5,6,8,9,7,2,4,3,0 };
+//	int sz = sizeof(arr) / sizeof(arr[0]);
+//	print_arr(arr, sz);
+//	bubble_sort2(arr, sz, sizeof(arr[0]), cmp_int);
+//	print_arr(arr, sz);
+//}
+//int main()
+//{
+//	//test();
+//	//test2();
+//	test3();
+//	return 0;
+//}
+#include<stdio.h>
+int add(int x, int y)
 {
-	return (*(int*)p1 - *(int*)p2);
+	return x + y;
 }
-void Swap(char* buf1, char* buf2, size_t width)
+int sub(int x, int y)
 {
-	int i = 0;
-	char tmp = 0;
-	for (i = 0; i < width; i++)
-	{
-		tmp = *buf1;
-		*buf1 = *buf2;
-		*buf2 = tmp;
-		buf1++;
-		buf2++;
-	}
+	return x - y;
 }
-void print_arr(int arr[], int sz)
+int mul(int x, int y)
 {
-	int i = 0;
-	for (i = 0; i < sz; i++)
-	{
-		printf("%d ", arr[i]);
-	}
-	printf("\n");
+	return x * y;
 }
-void bubble_sort2(void* base, size_t sz, size_t width, int (*cmp)(void* p1, void* p2))
+int div(int x, int y)
 {
-	int i = 0;
-	for (i = 0; i < sz - 1; i++)
-	{
-		int j = 0;
-		for (j = 0; j < sz - i - 1; j++)
-		{
-			if (cmp((char*)base + j * width, (char*)base + (j + 1) * width)>0)
-			{
-				Swap((char*)base + j * width, (char*)base + (j + 1) * width, width);
-			}
-		}
-	}
-}
-void test3()
-{
-	int arr[] = { 1,5,6,8,9,7,2,4,3,0 };
-	int sz = sizeof(arr) / sizeof(arr[0]);
-	print_arr(arr, sz);
-	bubble_sort2(arr, sz, sizeof(arr[0]), cmp_int);
-	print_arr(arr, sz);
+	return x / y;
 }
 int main()
 {
-	//test();
-	//test2();
-	test3();
+	//int(*p)(int, int) = &add;//p是函数指针变量
+
+	//函数指针数组--存放函数指针的数组
+	int(*p[4])(int, int) = { add,sub,mul,div };
+	for (int i = 0; i < 4; i++)
+	{
+		int r = p[i](9, 3);
+		printf("%d\n", r);
+	}
 	return 0;
 }
