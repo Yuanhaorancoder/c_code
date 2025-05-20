@@ -81,15 +81,37 @@
 //	//%u（以十进制的形式打印无符号的整数-内存中存储的是无符号的补码）
 //	return 0;
 //}
-#include<string.h>
+//#include<string.h>
+//int main()
+//{
+//	char a[1000];
+//	int i;
+//	for (i = 0; i < 1000; i++)
+//	{
+//		a[i] = -1 - i;
+//	}
+//	printf("%d", strlen(a));
+//	return 0;
+//}
+
+//unsigned char i = 0;//0`255
+//int main()
+//{
+//	//恒成立死循环
+//	for (i = 0; i <= 255; i++)
+//	{
+//		printf("hello world\n");
+//	}
+//	return 0;
+//}
+
 int main()
 {
-	char a[1000];
-	int i;
-	for (i = 0; i < 1000; i++)
+	unsigned int i;
+	//>=0恒成立
+	for (i = 9; i >= 0; i--)
 	{
-		a[i] = -1 - i;
+		printf("%u\n", i);
 	}
-	printf("%d", strlen(a));
 	return 0;
 }
