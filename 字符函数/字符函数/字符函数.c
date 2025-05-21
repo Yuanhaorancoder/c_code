@@ -171,7 +171,7 @@
 
 
 //strcpy
-#include<string.h>
+//#include<string.h>
 //int main()
 //{
 //	char arr1[] = "abcdef";
@@ -231,12 +231,11 @@
 
 
 //strcat
-
+#include<string.h>
 int main()
 {
 	char arr1[20] = "Hello";
 	char arr2[] = "world";
-	strcat(arr1, arr2);
 	char*r=strcat(arr1, arr2);
 	printf("%s\n", arr1);
 	printf("%s\n", r);

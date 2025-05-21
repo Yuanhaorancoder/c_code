@@ -97,16 +97,16 @@ struct S t = { {1,2,3,4},100 };
 
 void Print1(struct S t)
 {
-	printf("Print1:%d",t.num);
+	printf("Print1:%d\n",t.num);
 }
 
 void Print2(struct S* ps)
 {
-	printf("Print2:%d", ps->num);
+	printf("Print2:%d\n", ps->num);
 }
 int main()
 {
-	Print1(t);
-	Print2(&t);
+	Print1(t);//传结构体
+	Print2(&t);//传地址
 	return 0;
 }

@@ -1,19 +1,19 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include<stdio.h>
 #include<string.h>
-//int main()
-//{
-//	char arr1[] = "abcdef";
-//	char arr2[] = "abq";
-//	int r = strcmp(arr1, arr2);
-//	if (r > 0)
-//		printf("arr1>arr2\n");
-//	else if(r<0)
-//		printf("arr1<arr2\n");
-//	else
-//		printf("arr1=arr2\n");
-//	return 0;
-//}
+int main()
+{
+	char arr1[] = "abcdef";
+	char arr2[] = "abq";
+	int r = strcmp(arr1, arr2);
+	if (r > 0)
+		printf("arr1>arr2\n");
+	else if(r<0)
+		printf("arr1<arr2\n");
+	else
+		printf("arr1=arr2\n");
+	return 0;
+}
 
 //int main()
 //{
@@ -212,23 +212,23 @@
 //}
 
 //perror
-int main()
-{
-	//C语言可以打开文件
-	//fopen
-	//如果以已读的形式打开文件，文件是必须要存在的，如果文件不存在，则打开文件失败
-	//fopen函数就会把错误码放在errno里
-	//同时函数会返回NULL
-	FILE* p = fopen("尺寸换米.exe", "r");
-	if (p == NULL)
-	{
-		perror("exe");
-		//exe:错误信息
-	}
-	//读文件
-
-	//关闭文件
-	fclose(p);
-	p = NULL;
-	return 0;
-}
+//int main()
+//{
+//	//C语言可以打开文件
+//	//fopen
+//	//如果以已读的形式打开文件，文件是必须要存在的，如果文件不存在，则打开文件失败
+//	//fopen函数就会把错误码放在errno里
+//	//同时函数会返回NULL
+//	FILE* p = fopen("尺寸换米.exe", "r");
+//	if (p == NULL)
+//	{
+//		perror("exe");
+//		//exe:错误信息
+//	}
+//	//读文件
+//
+//	//关闭文件
+//	fclose(p);
+//	p = NULL;
+//	return 0;
+//}
