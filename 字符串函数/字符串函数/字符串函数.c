@@ -1,19 +1,19 @@
 #define _CRT_SECURE_NO_WARNINGS
-#include<stdio.h>
-#include<string.h>
-int main()
-{
-	char arr1[] = "abcdef";
-	char arr2[] = "abq";
-	int r = strcmp(arr1, arr2);
-	if (r > 0)
-		printf("arr1>arr2\n");
-	else if(r<0)
-		printf("arr1<arr2\n");
-	else
-		printf("arr1=arr2\n");
-	return 0;
-}
+//#include<stdio.h>
+//#include<string.h>
+//int main()
+//{
+//	char arr1[] = "abcdef";
+//	char arr2[] = "abq";
+//	int r = strcmp(arr1, arr2);
+//	if (r > 0)
+//		printf("arr1>arr2\n");
+//	else if(r<0)
+//		printf("arr1<arr2\n");
+//	else
+//		printf("arr1=arr2\n");
+//	return 0;
+//}
 
 //int main()
 //{
@@ -61,7 +61,7 @@ int main()
 //strncpy
 //int main()
 //{
-//	char arr1[] = "ab\0cdefgh";
+//	char arr1[] = "abc\0def";
 //	char arr2[] = "xxxxxxxxxxxxxxx";
 //	strncpy(arr2, arr1, 5);
 //	printf("%s", arr2);
@@ -71,18 +71,20 @@ int main()
 //strncat
 //int main()
 //{
-//	char arr1[] = "abcdefgh";
+//	char arr1[] = "abc";
 //	char arr2[] = "xxxx\0xxxxxxxxxxx";
-//	strncat(arr2, arr1, 3);
+//	strncat(arr2, arr1, 5);
 //	printf("%s", arr2);
 //	return 0;
 //}
 
 //strncmp
+//#include<stdio.h>
+//#include<string.h>
 //int main()
 //{
 //	char arr1[] = "abcdefgh";
-//	char arr2[] = "abcdew";
+//	char arr2[] = "abcdeg";
 //	int r = strncmp(arr2, arr1, 8);
 //	if (r > 0)
 //		printf(">");
@@ -95,6 +97,7 @@ int main()
 
 //strstr-->在字符串中找另一个字符串第一次出现的位置
 //如果找到返回地址找不到返回NULL
+
 //int main()
 //{
 //	char arr1[] = "heheabcdefabcedf";
@@ -106,8 +109,10 @@ int main()
 //		printf("没找到\n");
 //	return 0;
 //}
- 
+
 //strstr模拟实现
+//#include<stdio.h>
+//#include<string.h>
 //char* my_strstr(const char* str1, const char* str2)
 //{
 //	const char* p = str1;
@@ -143,14 +148,15 @@ int main()
 //}
 
 //strtok-->分割
+
 //int main()
 //{
-//	char arr[] = "yuanhaoran@qq.com";
+//	char arr[] = "asdfghjkl@qq.com";
 //	char del[] = "@.";
 //	char buf[20] = { 0 };
 //	strcpy(buf, arr);
 //	char* p = strtok(buf, del);
-//	printf("%s\n", p);            //yuanhaoran
+//	printf("%s\n", p);            //asdfghjkl
 //	p = strtok(NULL, del);
 //	printf("%s\n", p);            //qq
 //	p = strtok(NULL, del);
@@ -161,10 +167,12 @@ int main()
 //}
 
 //高级版
+//#include<stdio.h>
+//#include<string.h>
 //int main()
 //{
 //
-//	char arr[] = "yuanhaoran@qq.com";
+//	char arr[] = "asdfghjkl@qq.com";
 //	char del[] = "@.";
 //
 //	char buf[20] = { 0 };
@@ -179,6 +187,7 @@ int main()
 //}
 
 //strerror
+
 //int main()
 //{
 //	int i = 0;
@@ -189,7 +198,7 @@ int main()
 //	return 0;
 //}
 
-#include<errno.h>
+
 //int main()
 //{
 //	//C语言可以打开文件
@@ -212,23 +221,26 @@ int main()
 //}
 
 //perror
-//int main()
-//{
-//	//C语言可以打开文件
-//	//fopen
-//	//如果以已读的形式打开文件，文件是必须要存在的，如果文件不存在，则打开文件失败
-//	//fopen函数就会把错误码放在errno里
-//	//同时函数会返回NULL
-//	FILE* p = fopen("尺寸换米.exe", "r");
-//	if (p == NULL)
-//	{
-//		perror("exe");
-//		//exe:错误信息
-//	}
-//	//读文件
-//
-//	//关闭文件
-//	fclose(p);
-//	p = NULL;
-//	return 0;
-//}
+#include<stdio.h>
+#include<string.h>
+#include<errno.h>
+int main()
+{
+	//C语言可以打开文件
+	//fopen
+	//如果以已读的形式打开文件，文件是必须要存在的，如果文件不存在，则打开文件失败
+	//fopen函数就会把错误码放在errno里
+	//同时函数会返回NULL
+	FILE* p = fopen("尺寸换米.exe", "r");
+	if (p == NULL)
+	{
+		perror("exe");
+		//exe:错误信息
+	}
+	//读文件
+
+	//关闭文件
+	fclose(p);
+	p = NULL;
+	return 0;
+}
