@@ -103,23 +103,73 @@
 //	return 0;
 //}
 
-//enum---枚举
-enum Sex
+//enum---枚举常量
+//enum Sex
+//{
+//	MALE=1,
+//	FEMALE=6,
+//	SECRET,
+//};
+//int main()
+//{
+//	//MALE = 5;//err
+//	printf("%d\n", MALE);
+//	printf("%d\n", FEMALE);
+//	printf("%d\n", SECRET);
+//	enum Sex s = MALE;
+//	if (s == MALE)
+//		printf("男生\n");
+//	else if(s == FEMALE)
+//		printf("女生\n");
+//	else
+//		printf("保密\n");
+//	return 0;
+//}
+
+//计算器
+enum Option
 {
-	MALE=1,
-	FEMALE=6,
-	SECRET,
+	EXIT,//0
+	ADD,//1
+	SUB,//2
+	MUL,//3
+	DIV//4
 };
+void menu()
+{
+	printf("*********************\n");
+	printf("***** 1.add 2.sub ***\n");
+	printf("***** 3.mul 4.div ***\n");
+	printf("*****    0.exit   ***\n");
+}
 int main()
 {
-	//MALE = 5;//err
-	printf("%d\n", MALE);
-	printf("%d\n", FEMALE);
-	printf("%d\n", SECRET);
-	enum Sex s = MALE;
-	if (s == MALE)
-		printf("男生\n");
-	else
-		printf("女生\n");
+	int input = 0;
+	do 
+	{
+		menu();
+		printf("请选择:\n");
+		scanf("%d", &input);
+		switch (input)
+		{
+		case ADD:
+			//加法
+			break;
+		case SUB:
+			//减法
+			break;
+		case MUL:
+			//乘法
+			break;
+		case DIV:
+			//除法
+			break;
+		case EXIT:
+			//退出
+			break;
+		default:
+			break;
+		}
+	} while (input);
 	return 0;
 }
