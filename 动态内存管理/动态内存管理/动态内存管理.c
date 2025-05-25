@@ -251,21 +251,78 @@
 //	return 0;
 //}
 
-char* GetMemory(void)
-{
-	char p[] = "hello world";//存放在静态区了
-	return p;
-}
+//改进
+//char* GetMemory(void)
+//{
+//	static char p[] = "hello world";//存放在静态区了
+//	return p;
+//}
+//void Test(void)
+//{
+//	char* str = NULL;
+//	str = GetMemory();
+//	printf(str);
+//}
+//int main()
+//{
+//	Test();
+//	return 0;
+//}
+
+
+//经典笔试题三
+//void GetMemory(char** p, int num)
+//{
+//	*p = (char*)malloc(num);//没有释放
+//}
+//void Test(void)
+//{
+//	char* str = NULL;
+//	GetMemory(&str, 100);
+//	strcpy(str, "hello");
+//	printf(str);
+//}
+//int main()
+//{
+//	Test();
+//	return 0;
+//}
+
+//经典笔试题四
+//void Test(void)
+//{
+//	char* str = (char*)malloc(100);
+//	strcpy(str, "hello");
+//	free(str);//成为野指针
+//	if (str != NULL)
+//	{
+//		strcpy(str, "world");//非法访问内存
+//		printf(str);
+//	}
+//}
+//int main()
+//{
+//	Test();
+//	return 0;
+//}
+
+
+//改进
 void Test(void)
 {
-	char* str = NULL;
-	str = GetMemory();
-	printf(str);
+	char* str = (char*)malloc(100);
+	strcpy(str, "hello");
+	free(str);//成为野指针
+	str = NULL;
+	if (str != NULL)
+	{
+		strcpy(str, "world");//非法访问内存
+		printf(str);
+	}
 }
 int main()
 {
 	Test();
 	return 0;
 }
-
 
