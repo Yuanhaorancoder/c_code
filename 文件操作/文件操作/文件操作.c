@@ -250,6 +250,7 @@ int main()
 	}
 
 	int r = fscanf(pf, "%s %d %f", s.name, &(s.age), &(s.score));
+	//有几项，r=几，如果有没读到的有几个就是几
 	printf("%s %d %.2f\n", s.name, s.age, s.score);
 	printf("r=%d", r);
 	fclose(pf);
