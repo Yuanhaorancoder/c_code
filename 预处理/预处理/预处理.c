@@ -122,22 +122,3 @@
 //	return 0;
 //}
 
-//宏和函数的对比
-//宏用于简单的代码
-
-//#define MALLOC(n,type)  (type*)malloc(n*sizeof(type))
-//int main()
-//{
-//	int*p=MALLOC(10, int);
-//	return 0;
-//}
-
-#define PRINNT(n,format) printf("The Value of"#n"is"format"\n",n)
-int main()
-{
-	int a = 10;
-	float b = 3.14f;
-	PRINT(a, "%d");
-	PRINT(b, "%f");
-	return 0;
-}
