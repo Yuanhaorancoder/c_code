@@ -40,13 +40,13 @@
 //}
 
 //undef 取消定义
-#define M 10
-int main()
-{
-	printf("%d\n", M);
-#undef M
-#define M 1000
-	printf("%d\n", M);
-	return 0;
-}
+//#define M 10
+//int main()
+//{
+//	printf("%d\n", M);
+//#undef M
+//#define M 1000
+//	printf("%d\n", M);
+//	return 0;
+//}
 
