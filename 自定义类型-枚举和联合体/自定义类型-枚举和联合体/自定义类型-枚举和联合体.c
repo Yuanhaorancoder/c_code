@@ -7,7 +7,7 @@
 //	//4的倍数 --8
 //};
 //
-////联合体
+//////联合体(共用体)
 //union un
 //{
 //	int i;
@@ -16,7 +16,7 @@
 //int main()
 //{
 //	printf("%zu\n", sizeof(struct s));//8
-//	printf("%zu\n", sizeof(union un));//4
+//	printf("%zu\n", sizeof(union un));//4（不一定是最大的那个数据类型）
 //	union un u;
 //	printf("%p\n", &u);//三者一样--共用一块空间
 //	printf("%p\n", &(u.c));
@@ -34,6 +34,7 @@
 //	union un u = { 0 };
 //	u.i = 0x11223344;//调试
 //	u.c = 0x55;
+//	//55 33 22 11
 //	return 0;
 //}
 
@@ -43,6 +44,8 @@
 //	char a[5];//5  1  8  1
 //	int i;    //4  4  8  4
 //	//5不是4的倍数，所以打印8
+//	//如果最大的那个数据类型不是最大对齐数的整数倍时
+//	//联合体大小就变成最大对齐数的整数倍
 //};
 //union un1
 //{
@@ -127,49 +130,49 @@
 //}
 
 //计算器
-enum Option
-{
-	EXIT,//0
-	ADD,//1
-	SUB,//2
-	MUL,//3
-	DIV//4
-};
-void menu()
-{
-	printf("*********************\n");
-	printf("***** 1.add 2.sub ***\n");
-	printf("***** 3.mul 4.div ***\n");
-	printf("*****    0.exit   ***\n");
-}
-int main()
-{
-	int input = 0;
-	do 
-	{
-		menu();
-		printf("请选择:\n");
-		scanf("%d", &input);
-		switch (input)
-		{
-		case ADD:
-			//加法
-			break;
-		case SUB:
-			//减法
-			break;
-		case MUL:
-			//乘法
-			break;
-		case DIV:
-			//除法
-			break;
-		case EXIT:
-			//退出
-			break;
-		default:
-			break;
-		}
-	} while (input);
-	return 0;
-}
+//enum Option
+//{
+//	EXIT,//0
+//	ADD,//1
+//	SUB,//2
+//	MUL,//3
+//	DIV//4
+//};
+//void menu()
+//{
+//	printf("*********************\n");
+//	printf("***** 1.add 2.sub ***\n");
+//	printf("***** 3.mul 4.div ***\n");
+//	printf("*****    0.exit   ***\n");
+//}
+//int main()
+//{
+//	int input = 0;
+//	do 
+//	{
+//		menu();
+//		printf("请选择:\n");
+//		scanf("%d", &input);
+//		switch (input)
+//		{
+//		case ADD:
+//			//加法
+//			break;
+//		case SUB:
+//			//减法
+//			break;
+//		case MUL:
+//			//乘法
+//			break;
+//		case DIV:
+//			//除法
+//			break;
+//		case EXIT:
+//			//退出
+//			break;
+//		default:
+//			break;
+//		}
+//	} while (input);
+//	return 0;
+//}

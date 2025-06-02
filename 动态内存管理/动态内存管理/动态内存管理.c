@@ -4,10 +4,8 @@
 //malloc
 //int main()
 //{
-//	int n = 0;
-//	scanf("%d", &n);
 //	//申请20个字节空间，存放5个整型
-//	int* p = (int*)malloc(n * sizeof(int));
+//	int* p = (int*)malloc(5 * sizeof(int));
 //	//判断返回值
 //	//开辟失败
 //	if (p == NULL)
@@ -91,7 +89,7 @@
 //int main()
 //{
 //	int* p = (int*)malloc(5 * sizeof(int));
-//	//*p = 20;//err如果p为NULL就会有问题
+//	*p = 20;//err如果p为NULL就会有问题
 //	free(p);
 //	return 0;
 //}
@@ -164,7 +162,7 @@
 //}
 
 
-//6.动态开辟内存忘记释放（内存泄露）
+////6.动态开辟内存忘记释放（内存泄露）
 //int* test()
 //{
 //	int* p = (int*)malloc(5 * sizeof(int));
@@ -221,7 +219,7 @@
 //{
 //	char* str = NULL;
 //	GetMemory(&str);
-//	strcpy(str, "hello world");//存在对空指针的解引用操作，程序崩溃了
+//	strcpy(str, "hello world");
 //	printf(str);
 //	//释放
 //	free(str);
@@ -251,7 +249,7 @@
 //	return 0;
 //}
 
-//改进
+////改进
 //char* GetMemory(void)
 //{
 //	static char p[] = "hello world";//存放在静态区了
@@ -308,21 +306,21 @@
 
 
 //改进
-void Test(void)
-{
-	char* str = (char*)malloc(100);
-	strcpy(str, "hello");
-	free(str);//成为野指针
-	str = NULL;
-	if (str != NULL)
-	{
-		strcpy(str, "world");//非法访问内存
-		printf(str);
-	}
-}
-int main()
-{
-	Test();
-	return 0;
-}
+//void Test(void)
+//{
+//	char* str = (char*)malloc(100);
+//	strcpy(str, "hello");
+//	free(str);//成为野指针
+//	str = NULL;
+//	if (str != NULL)
+//	{
+//		strcpy(str, "world");//非法访问内存
+//		printf(str);
+//	}
+//}
+//int main()
+//{
+//	Test();
+//	return 0;
+//}
 

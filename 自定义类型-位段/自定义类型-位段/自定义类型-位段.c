@@ -1,12 +1,12 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include<stdio.h>
-//struct B
-//{
-//	int a;
-//	int b;
-//	int c;
-//	int d;
-//};
+struct B
+{
+	int a;
+	int b;
+	int c;
+	int d;
+};
 //位段
 //struct A
 //{
@@ -23,22 +23,22 @@
 //	return 0;
 //}
 
-struct A
-{
-	int _a : 3;
-	int _b : 5;
-	int _c : 10;
-	int _d : 30;
-};
-int main()
-{
-	struct A sa = { 0 };
-	//scanf("%d",&sa._b)//错误的
-	
-	//正确写法
-	int b = 0;
-	scanf("%d", &b);
-	sa._b = b;
-	return 0;
-}
+//struct A
+//{
+//	int _a : 3;
+//	int _b : 5;
+//	int _c : 10;
+//	int _d : 30;
+//};
+//int main()
+//{
+//	struct A sa = { 0 };
+//	//scanf("%d",&sa._b)//错误的
+//	
+//	//正确写法
+//	int b = 0;
+//	scanf("%d", &b);
+//	sa._b = b;
+//	return 0;
+//}
 

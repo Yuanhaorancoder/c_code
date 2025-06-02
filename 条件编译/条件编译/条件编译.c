@@ -27,11 +27,22 @@
 //}
 
 //判断是否被定义
-#define M 100
+//#define M 100
+//int main()
+//{
+//#if defined(M)        //反面 if !defined(M)
+////ifdef M     二者相等//反面 ifndef M
+//	printf("hehe\n");
+//#endif
+//	return 0;
+//}
+
+#include "test.h"
+#include "test.h"
+#include "test.h"
+#include "test.h"
+
 int main()
 {
-#if defined(M)
-	printf("hehe\n");
-#endif
 	return 0;
 }
