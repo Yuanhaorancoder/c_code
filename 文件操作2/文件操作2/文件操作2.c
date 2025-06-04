@@ -157,6 +157,7 @@
 
 //ftell--返回文件指针相对于起始位置的偏移量
 //rewind--文件指针回到起始位置
+
 //int main()
 //{
 //	FILE* pf = fopen("data.txt", "w");
@@ -176,6 +177,7 @@
 //	return 0;
 //}
 
+//fflush强制刷新缓冲区
 int main()
 {
 	FILE* pf = fopen("data.txt", "w+");

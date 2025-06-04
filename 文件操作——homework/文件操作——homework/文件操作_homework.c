@@ -10,7 +10,6 @@ int main()
 	}
 	//д
 	char* ch = fgets("abcdef",2,pf);
-	printf("%s", ch);
 	fclose(pf);
 	pf = NULL;
 	FILE* pff = fopen("data_copy.txt", "w");

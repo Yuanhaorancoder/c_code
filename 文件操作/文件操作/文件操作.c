@@ -232,7 +232,7 @@ struct stu
 //		return 1;
 //	}
 //	fprintf(pf, "%s %d %.2f\n", s.name, s.age, s.score);
-//	//这里把pf改为stdout就把打印到屏幕上了
+//	与scanf相比就多了个流参数，这里把pf改为stdout就把打印到屏幕上了
 //	fclose(pf);
 //	pf = NULL;
 //	return 0;
@@ -241,7 +241,7 @@ struct stu
 //fscanf
 int main()
 {
-	struct stu s = { 0 };
+	struct stu t = { 0 };
 	FILE* pf = fopen("data.txt", "r");
 	if (pf == NULL)
 	{
@@ -249,9 +249,9 @@ int main()
 		return 1;
 	}
 
-	int r = fscanf(pf, "%s %d %f", s.name, &(s.age), &(s.score));
+	int r = fscanf(pf, "%s %d %f", t.name, &(t.age), &(t.score));
 	//有几项，r=几，如果有没读到的有几个就是几
-	printf("%s %d %.2f\n", s.name, s.age, s.score);
+	printf("%s %d %.2f\n", t.name, t.age, t.score);
 	printf("r=%d", r);
 	fclose(pf);
 	pf = NULL;
