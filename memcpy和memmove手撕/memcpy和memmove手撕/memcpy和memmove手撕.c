@@ -50,45 +50,45 @@
 
 
 //memmove手撕
-//#include<assert.h>
-//void* my_memmove(void* des, const void* src, size_t num)
-//{
-//	void* r = des;
-//	assert(des && src);
-//	//des目标在前src源头在后，从前往后拷贝
-//	if (des < src)
-//	{
-//		//前->后拷贝
-//		while (num--)
-//		{
-//			*(char*)des = *(char*)src;
-//			src = (char*)src + 1;
-//			des = (char*)des + 1;
-//		}
-//	}
-//	//src源头在前des目标在后，从后往前拷贝
-//	else
-//	{
-//		//后->前拷贝
-//		while (num--)
-//		{
-//			*((char*)des + num) = *((char*)src + num);
-//		}
-//	}
-//	return r;
-//}
-//int main()
-//{
-//	
-//	int arr1[] = { 1,2,3,4,5,6,7,8,9,10 };
-//	int arr2[20] = { 0 };
-//	//内存没有重叠
-//	//memmove(arr2, arr1, 20);
-//	//内存重叠
-//	//my_memmove(arr1 + 2, arr1, 20);
-//	my_memmove(arr1 ,  arr1+2, 20);
-//	return 0;
-//}
+#include<assert.h>
+void* my_memmove(void* des, const void* src, size_t num)
+{
+	void* r = des;
+	assert(des && src);
+	//des目标在前src源头在后，从前往后拷贝
+	if (des < src)
+	{
+		//前->后拷贝
+		while (num--)
+		{
+			*(char*)des = *(char*)src;
+			src = (char*)src + 1;
+			des = (char*)des + 1;
+		}
+	}
+	//src源头在前des目标在后，从后往前拷贝
+	else
+	{
+		//后->前拷贝
+		while (num--)
+		{
+			*((char*)des + num) = *((char*)src + num);
+		}
+	}
+	return r;
+}
+int main()
+{
+	
+	int arr1[] = { 1,2,3,4,5,6,7,8,9,10 };
+	int arr2[20] = { 0 };
+	//内存没有重叠
+	//memmove(arr2, arr1, 20);
+	//内存重叠
+	//my_memmove(arr1 + 2, arr1, 20);
+	my_memmove(arr1 ,  arr1+2, 20);
+	return 0;
+}
 
 //memset->以字节来设置
 //#include<string.h>
