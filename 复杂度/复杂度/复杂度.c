@@ -38,6 +38,7 @@
 //	}
 //	return 0;
 //}
+
 void my_reserve(int* nums, int left, int right)
 {
 	while (left < right)
