@@ -11,7 +11,7 @@ void SLTnit(SL* ps)
 //销毁
 void SLDestory(SL* ps)
 {
-	if (ps->arr)
+	if (ps->arr)//ps->arr不为空
 		free(ps->arr);
 	ps->arr = NULL;
 	ps->size = ps->capacity = 0;
@@ -20,7 +20,7 @@ void SLDestory(SL* ps)
 
 void SLprint(SL* ps)
 {
-	for (int i = 0; i < ps->size; i++)
+	for (int i = 0; i < ps->size; i++)//遍历
 	{
 		printf("%d ", ps->arr[i]);
 	}
@@ -47,6 +47,7 @@ void SLCheckCapacity(SL*ps)
 
 void SLpushBack(SL* ps, SLTDATATYPE x)
 {
+	//空间不够
 	SLCheckCapacity(ps);
 	//空间够用
 	ps->arr[ps->size++] = x;
