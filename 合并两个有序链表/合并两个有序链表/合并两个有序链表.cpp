@@ -1,5 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include<stdio.h>
+#include<stdlib.h>
 
 struct ListNode {
     int val;
@@ -17,8 +18,10 @@ struct ListNode* mergeTwoLists(ListNode* list1, struct ListNode* list2)
     {
         return list1;
     }
+    //创建非空链表
     ListNode* newHead, * newTail;
-    newHead = newTail = NULL;
+    //newHead = newTail = NULL;//创建空链表
+    newHead = newTail = (ListNode*)malloc(sizeof(ListNode));
 
     ListNode* l1 = list1;
     ListNode* l2 = list2;
@@ -27,34 +30,16 @@ struct ListNode* mergeTwoLists(ListNode* list1, struct ListNode* list2)
     {
         if (l1->val < l2->val)
         {
-            if (newHead == NULL)
-                //链表为空
-            {
-                newHead = newTail = l1;
-            }
-            else
-            {
-                //链表不为空
-                newTail->next = l1;
-                newTail = newTail->next;
-            }
+            newTail->next = l1;
+            newTail = newTail->next;
             l1 = l1->next;
         }
         else
         {
-            if (newHead == NULL)
-            {
-                //链表为空
-                newHead = newTail = l2;
-            }
-            else
-            {
-                //链表非空
-                newTail->next = l2;
-                newTail = newTail->next;
-            }
+            newTail->next = l2;
+            newTail = newTail->next;
+            l2 = l2->next;
         }
-        l2 = l2->next;
     }
     if (l1)
     {
@@ -64,5 +49,8 @@ struct ListNode* mergeTwoLists(ListNode* list1, struct ListNode* list2)
     {
         newTail->next = l2;
     }
-    return newHead;
+    ListNode* retnewHead = newHead->next;
+    free(newHead);
+    newHead = NULL;
+    return retnewHead;
 }
