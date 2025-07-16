@@ -16,7 +16,12 @@ typedef struct ListNode
 
 //初始化
 //要改变头节点
-void LTInit(LTNode** phead);
+LTNode* LTInit();
+//void LTInit(LTNode** phead);
+
+//销毁
+//void LTDesTroy(LTNode** pphead);
+void LTDesTroy(LTNode* phead);
 
 void LTPrint(LTNode* phead);
 

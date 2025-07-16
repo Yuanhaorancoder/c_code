@@ -14,18 +14,23 @@ LTNode* LTBuyNode(LTDataType x)
 	return newnode;
 }
 
-void LTInit(LTNode** pphead)
+LTNode* LTInit()
 {
-	//*pphead = (LTNode*)malloc(sizeof(LTNode));
-	//if (*pphead==NULL)
-	//{
-	//	perror(malloc);
-	//	exit(1);
-	//}
-	//(*pphead)->data = -1;
-	//(*pphead)->next = (*pphead)->prev = *pphead;
-	*pphead = LTBuyNode(-1);
+	LTNode* phead = LTBuyNode(-1);
+	return phead;
 }
+//void LTInit(LTNode** pphead)
+//{
+//	//*pphead = (LTNode*)malloc(sizeof(LTNode));
+//	//if (*pphead==NULL)
+//	//{
+//	//	perror(malloc);
+//	//	exit(1);
+//	//}
+//	//(*pphead)->data = -1;
+//	//(*pphead)->next = (*pphead)->prev = *pphead;
+//	*pphead = LTBuyNode(-1);
+//}
 
 void LTPrint(LTNode* phead)
 {
@@ -138,3 +143,31 @@ void LTErase(LTNode* pos)
 	free(pos);
 	pos = NULL;
 }
+
+//销毁
+void LTDesTroy(LTNode* phead)
+{
+	LTNode* pcur = (phead)->next;
+	while (pcur != phead)
+	{
+		LTNode* next = pcur->next;
+		free(pcur);
+		pcur = next;
+	}
+	//销毁头节点
+	free(phead);
+	phead = NULL;
+}
+//void LTDesTroy(LTNode** pphead)
+//{
+//	LTNode* pcur = (*pphead)->next;
+//	while (pcur != *pphead)
+//	{
+//		LTNode* next = pcur->next;
+//		free(pcur);
+//		pcur = next;
+//	}
+//	//销毁头节点
+//	free(*pphead);
+//	*pphead = NULL;
+//}

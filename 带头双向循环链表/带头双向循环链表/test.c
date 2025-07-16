@@ -3,8 +3,9 @@
 
 void test01()
 {
-	LTNode* plist = NULL;
-	LTInit(&plist);
+	//LTNode* plist = NULL;
+	//LTInit(&plist);
+	LTNode* plist = LTInit();
 
 	LTPushBack(plist, 1);
 	LTPushBack(plist, 2);
@@ -34,7 +35,7 @@ void test01()
 	LTPopFront(plist);
 	LTPrint(plist);*/
 
-	LTNode* pos = LTFind(plist, 4);
+	LTNode* pos = LTFind(plist, 2);
 	/*if (pos)
 	{
 		printf("ур╣╫ак\n");
@@ -51,6 +52,9 @@ void test01()
 
 	LTErase(pos);
 	LTPrint(plist);
+	//LTDesTroy(&plist);
+	LTDesTroy(plist);
+	plist = NULL;
 }
 
 int main()
