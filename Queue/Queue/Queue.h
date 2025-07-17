@@ -17,10 +17,13 @@ typedef struct Queue
 {
 	QueueNode* phead;//队头
 	QueueNode* ptail;//队尾
+	//int size;//队列中有效数据个数
 }Queue;
 
 //初始化
 void QueueInit(Queue* pq);
+//销毁
+void QueueDesTroy(Queue* pq);
 //入队列--队尾
 void QueuePush(Queue* pq, QDataType x);
 //队列是否为空

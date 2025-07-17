@@ -83,4 +83,19 @@ int QueueSize(Queue* pq)
 		pcur = pcur->next;
 	}
 	return size;
+	//return pq->size; 
+}
+
+//Ïú»Ù
+void QueueDesTroy(Queue* pq)
+{
+	assert(pq);
+	QueueNode* pcur = pq->phead;
+	while (pcur)
+	{
+		QueueNode* next = pcur->next;
+		free(pcur);
+		pcur = next;
+	}
+	pq->phead = pq->ptail = NULL;
 }

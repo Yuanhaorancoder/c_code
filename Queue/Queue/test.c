@@ -16,8 +16,8 @@ void test01()
 	QueuePop(&q);
 	QueuePop(&q);*/
 
-	printf("队头:%d\n", QueueFront(&q));
-	printf("队尾:%d\n", QueueBack(&q));
+	printf("队头元素:%d\n", QueueFront(&q));
+	printf("队尾元素:%d\n", QueueBack(&q));
 	printf("size:%d\n", QueueSize(&q));
 }
 
