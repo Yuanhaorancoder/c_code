@@ -16,7 +16,7 @@ void STDesTroy(ST* ps)
 }
 
 //ÈëÕ»--Õ»¶¥
-void STPush(ST* ps, STDataType* x)
+void STPush(ST* ps, STDataType x)
 {
 	assert(ps);
 	//ÅĞ¶Ï¿Õ¼äÊÇ·ñ×ã¹»
@@ -27,7 +27,7 @@ void STPush(ST* ps, STDataType* x)
 		STDataType* tmp = (STDataType*)realloc(ps->arr, newCapacity * sizeof(STDataType));
 		if (tmp==NULL)
 		{
-			perror(realloc);
+			perror("realloc fail!");
 			exit(1);
 		}
 		ps->arr = tmp;

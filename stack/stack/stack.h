@@ -16,7 +16,7 @@ void STInit(ST* ps);
 //销毁
 void STDesTroy(ST* ps);
 //入栈--栈顶
-void STPush(ST* ps, STDataType* x);
+void STPush(ST* ps, STDataType x);
 //栈是否为空
 bool STEmpty(ST* ps);
 //出栈--栈顶
