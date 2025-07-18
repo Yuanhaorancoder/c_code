@@ -34,15 +34,4 @@ void SLTErase(SLTNode** pphead, SLTNode* pos);
 //删除pos之后的节点
 void SLTEraseAfter(SLTNode* pos);
 //销毁链表
-void SListDestory(SLTNode** pphead)
-{
-	assert(pphead);
-	SLTNode* pcur = *pphead;
-	while (pcur)
-	{
-		SLTNode* next = pcur->next;
-		free(pcur);
-		pcur = next;
-	}
-	*pphead = NULL;
-}
+void SListDestory(SLTNode** pphead);

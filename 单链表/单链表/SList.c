@@ -170,3 +170,17 @@ void SLTEraseAfter(SLTNode* pos)
 	free(del);
 	del = NULL;
 }
+
+//Ïú»ÙÁ´±í
+void SListDestory(SLTNode** pphead)
+{
+	assert(pphead);
+	SLTNode* pcur = *pphead;
+	while (pcur)
+	{
+		SLTNode* next = pcur->next;
+		free(pcur);
+		pcur = next;
+	}
+	*pphead = NULL;
+}

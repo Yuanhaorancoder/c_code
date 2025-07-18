@@ -53,6 +53,7 @@ void SLpushBack(SL* ps, SLTDATATYPE x)
 	ps->arr[ps->size++] = x;
 }
 
+//Õ∑≤Â
 void SLpushFront(SL* ps, SLTDATATYPE x)
 {
 	//Œ¬»·
