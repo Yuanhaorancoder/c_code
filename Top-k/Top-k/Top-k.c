@@ -25,9 +25,9 @@ void AdjustDown(HPDataType* arr, int parent, int n)
 			child++;
 		}
 		//孩子和父亲比较
-		//建大堆 <
-		//建小堆 >
-		if (arr[parent] > arr[child])//xiao堆
+		//建大堆 >
+		//建小堆 <
+		if (arr[parent] < arr[child])//xiao堆
 		{
 			Swap(&arr[parent], &arr[child]);
 			parent = child;
