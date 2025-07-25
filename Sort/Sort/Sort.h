@@ -16,3 +16,5 @@ void HeapSort(int* arr, int n);
 void BubbleSort(int* arr, int n);
 //快速排序
 void QuickSort(int* arr, int left, int right);
+//找基准值非递归版--栈
+int QuickSortNorR(int* arr, int left, int right);

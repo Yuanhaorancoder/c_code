@@ -1,5 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include"Sort.h"
+#include"stack.h"
 //1）直接插入排序
 void InsertSort(int* arr, int n)
 {
@@ -173,8 +174,8 @@ void SelectSort(int* arr, int n)
 	}
 }
 
-//找基准值
-int _QuickSort(int* arr, int left, int right)
+//找基准值--hoare版本
+int _QuickSort1(int* arr, int left, int right)
 {
 	int keyi = left;
 	left++;
@@ -199,6 +200,47 @@ int _QuickSort(int* arr, int left, int right)
 	return right;
 }
 
+//找基准值--挖坑法
+int _QuickSort(int* arr, int left, int right)
+{
+	int hole = left;
+	int key = arr[hole];
+	while (left < right)
+	{
+		while (left<right && arr[right] > key)
+		{
+			right--;
+		}
+		arr[hole] = arr[right];
+		hole = right;
+		while (left < right && arr[left] < key)
+		{
+			++left;
+		}
+		arr[hole] = arr[left];
+		hole = left;
+	}
+	arr[hole] = key;
+	return hole;
+}
+
+//找基准值--lumoto双指针法
+int _QuickSort2(int* arr, int left, int right)
+{
+	int prev = left, cur = prev + 1;
+	int keyi = left;
+	while (cur < right)
+	{
+		if (arr[cur] < arr[keyi] && ++prev != cur)
+		{
+			Swap(&arr[cur], &arr[prev]);
+		}
+		++cur;
+	}
+	Swap(&arr[prev], &arr[keyi]);
+	return prev;
+}
+
 //快速排序
 void QuickSort(int* arr, int left, int right)
 {
@@ -211,4 +253,46 @@ void QuickSort(int* arr, int left, int right)
 	//左序列[left,keyi-1]右序列[keyi+1,right]
 	QuickSort(arr, left, keyi - 1);
 	QuickSort(arr, keyi + 1, right);
+}
+
+//找基准值非递归版--栈
+int QuickSortNorR(int* arr, int left, int right)
+{
+	ST st;
+	STInit(&st);
+	STPush(&st, right);
+	STPush(&st, left);
+	while (!STEmpty(&st))
+	{
+		//取栈顶两次
+		int begin = STTop(&st);
+		STPop(&st);
+		int end = STTop(&st);
+		STPop(&st);
+		//[begin,end]--找基准值
+		int keyi = begin;
+		int prev = begin, cur = prev + 1;
+		while (cur <= end)
+		{
+			if (arr[cur] < arr[keyi] && ++prev != cur)
+			{
+				Swap(&arr[cur], &arr[prev]);
+			}
+			++cur;
+		}
+		Swap(&arr[prev], &arr[keyi]);
+		keyi = prev;
+		if (keyi + 1 < end)
+		{
+			STPush(&st, end);
+			STPush(&st, keyi+1);
+		}
+		if (begin < keyi - 1)
+		{
+			STPush(&st, keyi - 1);
+			STPush(&st, begin);
+		}
+	}
+	
+	STDesTroy(&st);
 }

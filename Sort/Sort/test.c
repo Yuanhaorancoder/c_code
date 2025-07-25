@@ -20,7 +20,8 @@ void test01()
 	//InsertSort(a, n);
 	//ShellSort(a, n);
 	//SelectSort(a, n);
-	QuickSort(a, 0, n - 1);
+	//QuickSort(a, 0, n - 1);
+	QuickSortNorR(a, 0, n - 1);
 
 	printf("≈≈–Ú÷Æ∫Û£∫");
 	printArr(a, n);
@@ -93,7 +94,7 @@ void TestOP()
 
 int main()
 {
-	//test01();
-	TestOP();
+	test01();
+	//TestOP();
 	return 0;
 }
