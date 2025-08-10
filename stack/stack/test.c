@@ -9,7 +9,7 @@ void test01()
 	STPush(&st, 3);
 	STPush(&st, 4);
 	
-	printf("%d\n", STSize(&st));
+	//printf("size:%d\n", STSize(&st));
 	while (!STEmpty(&st))
 	{
 		//È¡Õ»¶¥

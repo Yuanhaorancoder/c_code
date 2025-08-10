@@ -15,7 +15,6 @@ void SLDestory(SL* ps)
 		free(ps->arr);
 	ps->arr = NULL;
 	ps->size = ps->capacity = 0;
-
 }
 
 void SLprint(SL* ps)

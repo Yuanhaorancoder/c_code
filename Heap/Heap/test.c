@@ -13,7 +13,7 @@ void test01()
 	HPPush(&hp, 70);
 
 
-	HPPrint(&hp);
+	//HPPrint(&hp);
 
 	/*HPPop(&hp);
 	HPPrint(&hp);
@@ -24,12 +24,12 @@ void test01()
 	HPPop(&hp);
 	HPPrint(&hp);*/
 
-	while (!HPEmpty(&hp))
-	{
-		int top = HPTop(&hp);
-		printf("%d ", top);
-		HPPop(&hp);
-	}
+	//while (!HPEmpty(&hp))
+	//{
+	//	int top = HPTop(&hp);
+	//	printf("%d ", top);
+	//	HPPop(&hp);
+	//}
 
 	HPDesTroy(&hp);
 }
@@ -54,12 +54,13 @@ void HPSort(int* arr, int n)
 	HPDesTroy(&hp);
 }
 
-//堆排序--使用的是队结构的思想n*logn
+//堆排序--使用的是堆结构的思想n*logn
 void HeapSort(int* arr, int n)
 {
 	//向下调整算法--建堆 时间复杂度O(n）
 	for (int i = (n - 1 - 1)/2; i >=0; i--)
 	{
+		//从最后一个子树开始向下调整
 		AdjustDown(arr, i, n);//因为这里建的是小堆，所以向下调整，就成了降序
 	}
 
@@ -164,13 +165,13 @@ void TopK()
 	fclose(fout);
 	fout = NULL;
 }
+//int main()
+//{
+//	CreateNDate();
+//	TopK();
+//	return 0;
+//}
 int main()
-{
-	CreateNDate();
-	TopK();
-	return 0;
-}
-int main1()
 {
 	//test01();
 	int arr[6] = { 10,80,25,30,15,56 };
@@ -181,7 +182,8 @@ int main1()
 	}
 	printf("\n");
 
-	HeapSort(arr, 6);
+	HPSort(arr, 6);
+	//HeapSort(arr, 6);
 	//BubbleSort(arr, 6);
 
 	printf("打印之后\n");

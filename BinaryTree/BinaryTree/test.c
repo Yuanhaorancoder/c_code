@@ -39,7 +39,7 @@ void test01()
 
 	//PreOrder(root);
 	//InOrder(root);
-	//PostOrder(root);
+	PostOrder(root);
 
 	//int Treesize = 0;
 	//BinaryTreeSize(root,&Treesize);
@@ -48,33 +48,33 @@ void test01()
 	//BinaryTreeSize(root, &Treesize);
 	//printf("size:%d\n", Treesize);
 	
-	printf("size:%d\n", BinaryTreeSize(root));
-	printf("leaf size:%d\n", BinaryTreeLeafSize(root));
-	printf("k level size:%d\n", BinaryTreeLevelKSize(root, 1));
-	printf("Tree Depth：%d\n", BinaryTreeDepth(root));
-	BTNode* Find = BinaryTreeFind(root, 'F');
-	if (Find)
-	{
-		printf("找到了!\n");
-	}
-	else
-	{
-		printf("未找到!\n");
-	}
-	printf("层序遍历的结果：");
-	LevelOrder(root);
-	printf("\n");
+	//printf("size:%d\n", BinaryTreeSize(root));
+	//printf("leaf size:%d\n", BinaryTreeLeafSize(root));
+	//printf("k level size:%d\n", BinaryTreeLevelKSize(root, 1));
+	//printf("Tree Depth：%d\n", BinaryTreeDepth(root));
+	//BTNode* Find = BinaryTreeFind(root, 'F');
+	//if (Find)
+	//{
+	//	printf("找到了!\n");
+	//}
+	//else
+	//{
+	//	printf("未找到!\n");
+	//}
+	//printf("层序遍历的结果：");
+	//LevelOrder(root);
+	//printf("\n");
 
-	bool isComplete = BinaryTreeComplete(root);
-	if (isComplete)
-	{
-		printf("是完全二叉树\n");
-	}
-	else
-	{
-		printf("不是完全二叉树\n");
-	}
-	BinaryTreeDestory(&root);
+	//bool isComplete = BinaryTreeComplete(root);
+	//if (isComplete)
+	//{
+	//	printf("是完全二叉树\n");
+	//}
+	//else
+	//{
+	//	printf("不是完全二叉树\n");
+	//}
+	//BinaryTreeDestory(&root);
 }
 
 int main()

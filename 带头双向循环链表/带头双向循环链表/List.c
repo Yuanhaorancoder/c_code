@@ -21,14 +21,14 @@ LTNode* LTInit()
 }
 //void LTInit(LTNode** pphead)
 //{
-//	//*pphead = (LTNode*)malloc(sizeof(LTNode));
-//	//if (*pphead==NULL)
-//	//{
-//	//	perror(malloc);
-//	//	exit(1);
-//	//}
-//	//(*pphead)->data = -1;
-//	//(*pphead)->next = (*pphead)->prev = *pphead;
+//	*pphead = (LTNode*)malloc(sizeof(LTNode));
+//	if (*pphead==NULL)
+//	{
+//		perror(malloc);
+//		exit(1);
+//	}
+//	(*pphead)->data = -1;
+//	(*pphead)->next = (*pphead)->prev = *pphead;
 //	*pphead = LTBuyNode(-1);
 //}
 
@@ -47,11 +47,12 @@ void LTPushBack(LTNode* phead, LTDataType x)
 {
 	assert(phead);
 	LTNode* newnode = LTBuyNode(x);
-	newnode->prev = phead->prev;
-	newnode->next = phead;
+
+	newnode->prev = phead->prev;//新节点prev指针指向尾节点（头节点的prev指针）
+	newnode->next = phead;//新节点的next指针指向头节点
 		 
-	phead->prev->next = newnode;
-	phead->prev = newnode;
+	phead->prev->next = newnode;//尾节点的next指针指向新节点
+	phead->prev = newnode;//头节点的prev指针指向新节点
 }
 
 //头插

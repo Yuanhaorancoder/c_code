@@ -57,34 +57,6 @@ void AdjustUp(HPDataType* arr, int child)
 	}
 }
 
-//向下调整
-void AdjustDown(HPDataType* arr, int parent, int n)
-{
-	int child = parent * 2 + 1;
-	while (child < n)
-	{
-		//找大的孩子
-		//建大堆 <
-		//建小堆 >
-		if (child + 1 < n && arr[child] > arr[child + 1])//xiao堆
-		{
-			child++;
-		}
-		//孩子和父亲比较
-		//建大堆 <
-		//建小堆 >
-		if (arr[parent]> arr[child])//xiao堆
-		{
-			Swap(&arr[parent], &arr[child]);
-			parent = child;
-			child= parent * 2 + 1;
-		}
-		else
-		{
-			break;
-		}
-	}
-}
 
 //向下调整
 void AdjustDown(HPDataType* arr, int parent, int n)

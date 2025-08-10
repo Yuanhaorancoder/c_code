@@ -10,6 +10,14 @@ void test01()
 	SLpushBack(&sl, 3);
 	SLpushBack(&sl, 4);
 	SLprint(&sl);
+	/*SLpushFront(&sl, 5);
+	SLprint(&sl);
+	SLPopBack(&sl);
+	SLPopBack(&sl);
+	SLprint(&sl);
+	SLPopFront(&sl);
+	SLprint(&sl);*/
+
 	/*SLpushFront(&sl, 1);
 	SLpushFront(&sl, 2);
 	SLpushFront(&sl, 3);
@@ -33,25 +41,28 @@ void test01()
 	SLprint(&sl);*/
 
 	//测试查找
-	int pos = SLFind(&sl, 4);
-	/*if (pos > 0)
-		printf("找到了\n");
-	else
-		printf("没找到\n");*/
+	//int pos = SLFind(&sl, 2);
+	//if (pos > 0)
+	//	printf("找到了，下标为%d\n",pos);
+	//else
+	//	printf("没找到\n");
 
-	/*SLInsert(&sl, 1, 100);
+	SLInsert(&sl, 1, 500);
 	SLprint(&sl);
-	SLInsert(&sl, 1, 200);
-	SLprint(&sl);
-	SLInsert(&sl, 1, 300);
-	SLprint(&sl);
-	SLInsert(&sl, 1, 400);
-	SLprint(&sl);*/
-
-	SLErase(&sl, pos);
+	SLErase(&sl, 1);
 	SLprint(&sl);
 
-	SLDestory(&sl);
+	//SLInsert(&sl, 1, 200);
+	//SLprint(&sl);
+	//SLInsert(&sl, 1, 300);
+	//SLprint(&sl);
+	//SLInsert(&sl, 1, 400);
+	//SLprint(&sl);
+
+	//SLErase(&sl, pos);
+	//SLprint(&sl);
+
+	//SLDestory(&sl);
 }
 int main()
 {

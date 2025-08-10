@@ -21,7 +21,10 @@ void test01()
 	//ShellSort(a, n);
 	//SelectSort(a, n);
 	//QuickSort(a, 0, n - 1);
-	QuickSortNorR(a, 0, n - 1);
+	//QuickSortNorR(a, 0, n - 1);
+	//MergeSort(a, n);
+	//CountSort(a, n);
+	MergeSortNonR(a, n);
 
 	printf("≈≈–Ú÷Æ∫Û£∫");
 	printArr(a, n);
@@ -69,7 +72,7 @@ void TestOP()
 	int end5 = clock();
 
 	int begin6 = clock();
-	//MergeSort(a6, N);
+	MergeSort(a6, N);
 	int end6 = clock();
 
 	int begin7 = clock();

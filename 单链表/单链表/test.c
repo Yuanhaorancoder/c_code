@@ -32,6 +32,15 @@ void test02()
 	SLTPushBack(&plist, 3);
 	SLTPushBack(&plist, 4);
 	SLTPrint(plist);
+	SLTPushFront(&plist, 5);
+	SLTPrint(plist);
+
+	SLTPopBack(&plist);
+	SLTPrint(plist);
+
+	SLTPopFront(&plist);
+	SLTPrint(plist);
+
 
 	/*SLTPushFront(&plist, 1);
 	SLTPrint(plist);
@@ -61,7 +70,7 @@ void test02()
 	SLTPrint(plist);*/
 
 	//查找
-	SLTNode* pos = SLTFind(plist, 1);
+	SLTNode* pos = SLTFind(plist, 2);
 	//if (pos)
 	//{
 	//	printf("找到了\n");
@@ -71,10 +80,15 @@ void test02()
 	//	printf("没找到\n");
 	//}
 	//SLTInsert(&plist, pos, 100);
+	//SLTPrint(plist);
+	/*SLTInsertAfter(pos, 100);
+	SLTPrint(plist);
+	SLTErase(&plist, pos);
+	SLTPrint(plist);*/
 	//SLTInsertAfter(pos, 100);
 	//SLTErase(&plist, pos);
-	//SLTEraseAfter(pos);
-	//SLTPrint(plist);
+	SLTEraseAfter(pos);
+	SLTPrint(plist);
 	SListDestory(&plist);
 }
 int main()

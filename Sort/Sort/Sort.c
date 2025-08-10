@@ -296,3 +296,149 @@ int QuickSortNorR(int* arr, int left, int right)
 	
 	STDesTroy(&st);
 }
+
+void _MergeSort(int* arr, int left, int right,int*tmp)
+{
+	//分解
+	if (left >= right)
+	{
+		return;
+	}
+	//根据mid将[left,right]划分为左右两个序列[left,mid] [mid+1,right]
+	int mid = (left + right) / 2;
+	_MergeSort(arr, left, mid,tmp);
+	_MergeSort(arr, mid+1, right,tmp);
+
+	//合并[left,mid] [mid+1,right]
+	int begin1 = left, end1 = mid;
+	int begin2 = mid+1, end2 = right;
+	int index = left;
+	while (begin1 <= end1 && begin2 <= end2)
+	{
+		if (arr[begin1] < arr[begin2])
+		{
+			tmp[index++] = arr[begin1++];
+		}
+		else
+		{
+			tmp[index++] = arr[begin2++];
+		}
+	}
+	//要么begin1越界 
+	//要么begin2越界
+	while (begin1 <= end1)
+	{
+		tmp[index++] = arr[begin1++];
+	}
+	while (begin2 <= end2)
+	{
+		tmp[index++] = arr[begin2++];
+	}
+	for (int i = left; i <= right; i++)
+	{
+		arr[i] = tmp[i];
+	}
+}
+
+//归并排序
+void MergeSort(int* arr, int n)
+{
+	int* tmp = (int*)malloc(sizeof(int)*n);
+	//[0,n-1]
+	_MergeSort(arr, 0, n - 1,tmp);
+	free(tmp);
+	tmp = NULL;
+}
+
+//非比较排序--计数排序
+void CountSort(int* arr, int n)
+{
+	int min = arr[0], max = arr[0];
+	for (int i = 0; i < n; i++)
+	{
+		if (arr[i] < min)
+		{
+			min = arr[i];
+		}
+		if (arr[i] > max)
+		{
+			max = arr[i];
+		}
+	}
+	//确定count数组大小
+	int range = max + min - 1;
+	int* count = (int*)malloc(sizeof(int) * range);
+	if (count == NULL)
+	{
+		perror("malloc fail!");
+		exit(1);
+	}
+	//对count初始化
+	memset(count, 0, sizeof(int) * range);
+	for (int i = 0; i < n; i++)
+	{
+		count[arr[i] - min]++;
+	}
+	//将count数组映射到arr数组中
+	int index = 0;
+	for (int i = 0; i < range; i++)
+	{
+		while (count[i]--)
+		{
+			arr[index++] = i + min ;
+		}
+	}
+}
+
+//归并排序--非递归版本
+void MergeSortNonR(int* a, int n)
+{
+	int* tmp = (int*)malloc(sizeof(int) * n);
+	if (tmp == NULL)
+	{
+		perror("malloc fail!\n");
+		exit(1);
+	}
+	int gap = 1;
+	while (gap < n)
+	{
+		//根据gap划分组，两两合并
+		for (int i = 0; i < n; i += 2 * gap)
+		{
+			int begin1 = i, end1 = i + gap - 1;
+			int begin2 = i + gap, end2 = i + 2 * gap - 1;
+			int index = begin1;
+			if (begin2 >= n)
+			{
+				break;
+			}
+			if (end2 >= n)
+			{
+				end2 = n - 1;
+			}
+			//合并
+			while (begin1 <= end1 && begin2 <= end2)
+			{
+				if (a[begin1] < a[begin2])
+				{
+					tmp[index++] = a[begin1++];
+				}
+				else
+				{
+					tmp[index++] = a[begin2++];
+				}
+			}
+			while (begin1 <= end1)
+			{
+				tmp[index++] = a[begin1++];
+			}
+			while (begin2 <= end2)
+			{
+				tmp[index++] = a[begin2++];
+			}
+			//tmp导入到a数组中
+			memcpy(a + i, tmp+i, sizeof(int)*(end2 - i + 1));
+		}
+		gap *= 2;
+	}
+}

@@ -12,6 +12,7 @@ void SLTPrint(SLTNode* phead)
 	printf("NULL\n");
 }
 
+//申请节点
 SLTNode* SLTBuyNode(SLTDataType x)
 {
 	SLTNode* newnode = (SLTNode*)malloc(sizeof(SLTNode));
@@ -131,12 +132,12 @@ void SLTInsert(SLTNode** pphead, SLTNode* pos, SLTDataType x)
 	}
 }
 
-//在指定位置之后添加一个节点          (回顾不太理解)
+//在指定位置之后添加一个节点    
 void SLTInsertAfter(SLTNode* pos, SLTDataType x)
 {
 	SLTNode* newnode = SLTBuyNode(x);
-	newnode->next = pos->next;//这一步
-	pos->next = newnode;      //这一步
+	newnode->next = pos->next;
+	pos->next = newnode;      
 }
 
 //删除pos节点

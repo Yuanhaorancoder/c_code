@@ -33,6 +33,7 @@ void STPush(ST* ps, STDataType x)
 		ps->arr = tmp;
 		ps->capacity = newCapacity;
 	}
+	//¿Õ¼ä×ã¹»
 	ps->arr[ps->top++] = x;
 }
 

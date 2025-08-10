@@ -1,6 +1,7 @@
 #pragma once
 #include<stdio.h>
 #include<stdlib.h>
+#include<memory.h>
 //插入排序
 //1）直接插入排序
 void InsertSort(int* arr, int n);
@@ -18,3 +19,9 @@ void BubbleSort(int* arr, int n);
 void QuickSort(int* arr, int left, int right);
 //找基准值非递归版--栈
 int QuickSortNorR(int* arr, int left, int right);
+//归并排序--递归版本
+void MergeSort(int* arr, int n);
+//非比较排序--计数排序
+void CountSort(int* arr, int n);
+//归并排序--非递归版本
+void MergeSortNonR(int* a, int n);
