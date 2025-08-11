@@ -169,6 +169,7 @@ void LevelOrder(BTNode* root)
 		//取队头，打印队头
 		BTNode* top = QueueFront(&q);
 		printf("%c ", top->data);
+		//出队头
 		QueuePop(&q);
 		//队头节点不为空的孩子节点入对头
 		if (top->left)
