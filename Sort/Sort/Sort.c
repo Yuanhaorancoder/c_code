@@ -114,14 +114,20 @@ void HeapSort(int* arr, int n)
 //冒泡排序
 void BubbleSort(int* arr, int n)
 {
-	for (int i = 0; i < n; i++)
+	int change = 1;
+	for (int i = 0; i < n-1; i++)
 	{
-		for (int j = 0; j < n - i - 1; j++)
+		for (int j = 0; j < n - 1 - i; j++)
 		{
-			if (arr[j] < arr[j + 1]);
+			if (arr[j] > arr[j + 1])
 			{
 				Swap(&arr[j], &arr[j + 1]);
+				change = 0;
 			}
+		}
+		if (change == 1)
+		{
+			break;
 		}
 	}
 }
@@ -143,6 +149,7 @@ void BubbleSort(int* arr, int n)
 //	}
 //}
 
+//直接选择排序
 void SelectSort(int* arr, int n)
 {
 	int begin = 0, end = n - 1;
@@ -256,7 +263,7 @@ void QuickSort(int* arr, int left, int right)
 }
 
 //找基准值非递归版--栈
-int QuickSortNorR(int* arr, int left, int right)
+void QuickSortNorR(int* arr, int left, int right)
 {
 	ST st;
 	STInit(&st);
