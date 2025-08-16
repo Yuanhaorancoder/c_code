@@ -312,7 +312,7 @@ void _MergeSort(int* arr, int left, int right,int*tmp)
 		return;
 	}
 	//根据mid将[left,right]划分为左右两个序列[left,mid] [mid+1,right]
-	int mid = (left + right) / 2;
+	int mid = left + (right - left) / 2;
 	_MergeSort(arr, left, mid,tmp);
 	_MergeSort(arr, mid+1, right,tmp);
 
@@ -373,7 +373,7 @@ void CountSort(int* arr, int n)
 		}
 	}
 	//确定count数组大小
-	int range = max + min - 1;
+	int range = max - min + 1;
 	int* count = (int*)malloc(sizeof(int) * range);
 	if (count == NULL)
 	{
@@ -415,6 +415,7 @@ void MergeSortNonR(int* a, int n)
 			int begin1 = i, end1 = i + gap - 1;
 			int begin2 = i + gap, end2 = i + 2 * gap - 1;
 			int index = begin1;
+			//处理奇数个数据
 			if (begin2 >= n)
 			{
 				break;
@@ -448,4 +449,5 @@ void MergeSortNonR(int* a, int n)
 		}
 		gap *= 2;
 	}
+	free(tmp);
 }

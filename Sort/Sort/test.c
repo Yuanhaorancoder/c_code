@@ -23,9 +23,9 @@ void test01()
 	//HeapSort(a, n);
 	//BubbleSort(a, n);
 	//QuickSort(a, 0, n - 1);
-	QuickSortNorR(a, 0, n - 1);
+	//QuickSortNorR(a, 0, n - 1);
 	//MergeSort(a, n);
-	//CountSort(a, n);
+	CountSort(a, n);
 	//MergeSortNonR(a, n);
 
 	printf("≈≈–Ú÷Æ∫Û£∫");
@@ -73,9 +73,9 @@ void TestOP()
 	QuickSort(a5, 0, N - 1);
 	int end5 = clock();
 
-	//int begin6 = clock();
-	//MergeSort(a6, N);
-	//int end6 = clock();
+	int begin6 = clock();
+	MergeSort(a6, N);
+	int end6 = clock();
 
 	int begin7 = clock();
 	BubbleSort(a7, N);
@@ -86,7 +86,7 @@ void TestOP()
 	printf("SelectSort:%d\n", end3 - begin3);
 	printf("HeapSort:%d\n", end4 - begin4);
 	printf("QuickSort:%d\n", end5 - begin5);
-	//printf("MergeSort:%d\n", end6 - begin6);
+	printf("MergeSort:%d\n", end6 - begin6);
 	printf("BubbleSort:%d\n", end7 - begin7);
 	free(a1);
 	free(a2);
@@ -99,7 +99,7 @@ void TestOP()
 
 int main()
 {
-	//test01();
-	TestOP();
+	test01();
+	//TestOP();
 	return 0;
 }
